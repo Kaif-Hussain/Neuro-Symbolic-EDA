@@ -1,0 +1,33 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+unsloth_compiled_cache/
+
+# Large Model Weights, Training Checkpoints & GGUFs (>100MB limit for GitHub)
+outputs/
+silicon_copilot_model/
+silicon_copilot_model_gguf/
+silicon_copilot_gguf_gguf/
+*.gguf
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# Environment variables & local secrets
+.env
+.env.*
+
+# OS generated
+.DS_Store
+Thumbs.db
+desktop.ini
