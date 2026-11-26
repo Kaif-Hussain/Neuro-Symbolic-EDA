@@ -1,0 +1,41 @@
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Git & IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+unsloth_compiled_cache/
+
+# Large model weights, checkpoints, GGUFs & training scripts
+outputs/
+silicon_copilot_model/
+silicon_copilot_model_gguf/
+silicon_copilot_gguf_gguf/
+*.gguf
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+dataset.jsonl
+1_generate_dataset.py
+2_finetune_llm.py
+Modelfile
+
+# Local secrets
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db

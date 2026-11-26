@@ -1,5 +1,6 @@
 # backend/routes.py
 from fastapi import APIRouter
+from fastapi.responses import PlainTextResponse
 from backend.config import VIRTUAL_HW, PromptReq, SwitchReq
 from backend.logic_engine import compute_kmap_and_boolean, solve_prompt_with_ai
 
@@ -55,3 +56,6 @@ async def switch_route(req: SwitchReq):
         "pos": kmap["pos"]
     }
 
+@router.get("/api/esp32-config", response_class=PlainTextResponse)
+async def get_esp32_config():
+    return "".join(str(int(b)) for b in VIRTUAL_HW["mux_bits"])

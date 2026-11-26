@@ -231,10 +231,12 @@ def solve_prompt_with_ai(prompt_text):
 
     local_dict = {'A': A_sym, 'B': B_sym, 'C': C_sym, 'Not': Not, 'And': And, 'Or': Or, 'Xor': Xor}
 
+    ollama_base_url = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+
     for model_name in ["silicon-copilot", "qwen2.5:7b", "qwen2.5:3b", "llama3.2:3b"]:
         try:
             resp = requests.post(
-                "http://127.0.0.1:11434/api/generate",
+                f"{ollama_base_url}/api/generate",
                 json={
                     "model": model_name,
                     "system": sys_msg,
